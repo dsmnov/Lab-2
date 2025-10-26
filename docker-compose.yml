@@ -1,0 +1,53 @@
+services:
+  cassandra1:
+    image: cassandra:4.1
+    container_name: cassandra1
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=lab2
+      - CASSANDRA_SEEDS=cassandra1
+      - CASSANDRA_START_RPC=true
+      - MAX_HEAP_SIZE=384M
+      - HEAP_NEWSIZE=64M
+      - CASSANDRA_NUM_TOKENS=8
+      - JVM_EXTRA_OPTS=-Dcassandra.write_request_timeout_in_ms=10000 -Dcassandra.request_timeout_in_ms=10000
+    networks:
+      - cassandra-net
+
+  cassandra2:
+    image: cassandra:4.1
+    container_name: cassandra2
+    ports:
+      - "9142:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=lab2
+      - CASSANDRA_SEEDS=cassandra1
+      - MAX_HEAP_SIZE=384M
+      - HEAP_NEWSIZE=64M
+      - CASSANDRA_NUM_TOKENS=8
+      - JVM_EXTRA_OPTS=-Dcassandra.write_request_timeout_in_ms=10000 -Dcassandra.request_timeout_in_ms=10000
+    depends_on:
+      - cassandra1
+    networks:
+      - cassandra-net
+
+  cassandra3:
+    image: cassandra:4.1
+    container_name: cassandra3
+    ports:
+      - "9242:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=lab2
+      - CASSANDRA_SEEDS=cassandra1
+      - MAX_HEAP_SIZE=384M
+      - HEAP_NEWSIZE=64M
+      - CASSANDRA_NUM_TOKENS=8
+      - JVM_EXTRA_OPTS=-Dcassandra.write_request_timeout_in_ms=10000 -Dcassandra.request_timeout_in_ms=10000
+    depends_on:
+      - cassandra1
+    networks:
+      - cassandra-net
+
+networks:
+  cassandra-net:
